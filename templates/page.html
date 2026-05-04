@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.seo_title or page.title }} · {{ settings.site_title }}</title>
+<meta name="description" content="{{ page.seo_description or settings.site_description }}">
+{% if page.seo_keywords %}<meta name="keywords" content="{{ page.seo_keywords }}">{% endif %}
+{% if page.og_image %}<meta property="og:image" content="{{ page.og_image }}">{% endif %}
+<meta property="og:title" content="{{ page.seo_title or page.title }}">
+<meta property="og:description" content="{{ page.seo_description or settings.site_description }}">
+<link rel="icon" href="{{ settings.favicon_url or '/static/favicon.svg' }}">
+<link rel="stylesheet" href="/static/site.css">
+</head>
+<body class="dark">
+<header class="site-header">
+<div class="nav-container">
+<a href="/" class="logo">
+<span class="logo-mark">VZ</span><span>{{ settings.header_logo_text }}</span>
+</a>
+<nav>
+<ul class="nav-list" id="mainNavList">
+{% for m in menu if not m.is_homepage %}
+<li><a href="/page/{{ m.slug }}">{{ m.title }}</a></li>
+{% endfor %}
+<li><button id="themeToggleBtn" class="btn-icon" title="Тема">🌙</button></li>
+</ul>
+<button id="mobileMenuBtn" class="btn-icon mobile-menu-btn" aria-label="Меню">☰</button>
+</nav>
+</div>
+</header>
+
+<main>
+{{ page.content | safe }}
+</main>
+
+<footer class="main-footer">
+<div class="footer-row">
+<div>{{ settings.footer_copyright }}</div>
+<div><a href="#top">↑ Наверх</a></div>
+</div>
+</footer>
+
+<button id="scrollTopBtn" title="Наверх">↑</button>
+<script src="/static/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Admin{% endblock %} · fastapi-cms</title>
+<style>
+:root{--bg:#0a0e1a;--bg-card:#131826;--bg-soft:#1a2030;--text:#e2e8f0;--text-muted:#94a3b8;
+  --border:#2a3346;--accent:#60a5fa;--accent-2:#a78bfa;--ok:#34d399;--err:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+@media (max-width:768px){.layout{grid-template-columns:1fr}.sidebar{display:none}}
+.sidebar{background:var(--bg-card);border-right:1px solid var(--border);padding:20px 16px}
+.sidebar h2{font-size:14px;color:var(--accent);margin-bottom:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+.sidebar ul{list-style:none}
+.sidebar a{color:var(--text-muted);text-decoration:none;display:block;padding:8px 12px;border-radius:6px;margin:2px 0;font-size:13px}
+.sidebar a:hover,.sidebar a.active{background:var(--bg-soft);color:var(--accent)}
+.main{padding:32px 40px;overflow-x:auto}
+@media (max-width:600px){.main{padding:20px 16px}}
+h1{font-size:24px;font-weight:700;margin-bottom:24px;color:var(--text)}
+h2.section{font-size:16px;color:var(--accent);margin:20px 0 10px}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:16px}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:9px 16px;border-radius:6px;border:none;cursor:pointer;font-size:13px;text-decoration:none;font-weight:500}
+.btn:hover{background:var(--accent-2)}
+.btn.secondary{background:var(--bg-soft);color:var(--text);border:1px solid var(--border)}
+.btn.danger{background:var(--err)}
+.btn.sm{padding:5px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+th{background:var(--bg-soft);padding:10px 14px;text-align:left;font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:600}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover{background:var(--bg-soft)}
+form .field{margin-bottom:16px}
+form label{display:block;font-size:12px;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;font-weight:600}
+form input[type=text],form input[type=number],form input[type=password],form input[type=email],form input[type=file],
+form select,form textarea{width:100%;padding:9px 12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:14px;font-family:inherit}
+form textarea{min-height:200px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.5}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--accent)}
+form .checkbox{display:flex;align-items:center;gap:8px;font-size:14px}
+form .checkbox input{width:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:600px){.row{grid-template-columns:1fr}}
+.muted{color:var(--text-muted);font-size:12px}
+.tag{display:inline-block;background:var(--bg-soft);color:var(--text-muted);padding:2px 8px;border-radius:10px;font-size:11px;margin-right:4px}
+.tag.ok{background:rgba(52,211,153,0.15);color:var(--ok)}
+.tag.draft{background:rgba(248,113,113,0.15);color:var(--err)}
+.alert{padding:12px 16px;border-radius:6px;margin-bottom:16px}
+.alert.error{background:rgba(248,113,113,0.1);color:var(--err);border:1px solid var(--err)}
+.alert.success{background:rgba(52,211,153,0.1);color:var(--ok);border:1px solid var(--ok)}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.topbar .actions{display:flex;gap:8px}
+.image-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.image-card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.image-card img{width:100%;height:140px;object-fit:cover;display:block}
+.image-card .info{padding:10px 12px;font-size:12px}
+.image-card .copy{cursor:pointer;color:var(--accent);font-family:monospace;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<h2>fastapi-cms</h2>
+<ul>
+<li><a href="/admin/" {% if active=="dashboard" %}class="active"{% endif %}>📊 Dashboard</a></li>
+<li><a href="/admin/pages" {% if active=="pages" %}class="active"{% endif %}>📄 Страницы</a></li>
+<li><a href="/admin/images" {% if active=="images" %}class="active"{% endif %}>🖼 Изображения</a></li>
+<li><a href="/admin/settings" {% if active=="settings" %}class="active"{% endif %}>⚙ Настройки</a></li>
+<li style="margin-top:20px;border-top:1px solid var(--border);padding-top:14px">
+<a href="/" target="_blank">🔗 Открыть сайт</a></li>
+<li><a href="/admin/logout">🚪 Выход</a></li>
+</ul>
+</aside>
+<main class="main">
+{% block content %}{% endblock %}
+</main>
+</div>
+</body>
+</html>

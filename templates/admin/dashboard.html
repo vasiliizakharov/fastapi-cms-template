@@ -1,0 +1,25 @@
+{% extends "admin/_base.html" %}{% set active="dashboard" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="topbar"><h1>Dashboard</h1></div>
+<div class="card">
+<h2 class="section">Сводка</h2>
+<div class="row">
+<div><div class="muted">Страниц</div><div style="font-size:32px;font-weight:700;color:var(--accent)">{{ pages_count }}</div></div>
+<div><div class="muted">Изображений</div><div style="font-size:32px;font-weight:700;color:var(--accent)">{{ images_count }}</div></div>
+</div>
+</div>
+<div class="card">
+<h2 class="section">Быстрые действия</h2>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a class="btn" href="/admin/pages/new">📄 Создать страницу</a>
+<a class="btn secondary" href="/admin/images">🖼 Загрузить изображение</a>
+<a class="btn secondary" href="/admin/settings">⚙ Настройки сайта</a>
+</div>
+</div>
+<div class="card">
+<h2 class="section">О системе</h2>
+<p class="muted">fastapi-cms — динамический CMS для example.com. FastAPI + SQLite. Контент в /opt/fastapi-cms/guide.db, изображения в /opt/fastapi-cms/uploads/.</p>
+<p class="muted">Текущие настройки: <code>{{ settings.site_title }}</code></p>
+</div>
+{% endblock %}

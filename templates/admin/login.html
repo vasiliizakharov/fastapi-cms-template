@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Вход в админку · fastapi-cms</title>
+<style>
+body{font-family:-apple-system,Segoe UI,sans-serif;background:#0a0e1a;color:#e2e8f0;
+  display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+.card{background:#131826;border:1px solid #2a3346;border-radius:12px;padding:32px 36px;width:360px;box-shadow:0 8px 32px rgba(0,0,0,0.4)}
+h1{font-size:22px;margin-bottom:24px;color:#60a5fa}
+label{display:block;font-size:11px;color:#94a3b8;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;font-weight:600}
+input{width:100%;padding:10px 12px;background:#1a2030;border:1px solid #2a3346;border-radius:6px;color:#e2e8f0;font-size:14px;margin-bottom:16px}
+input:focus{outline:none;border-color:#60a5fa}
+button{width:100%;background:linear-gradient(135deg,#60a5fa,#a78bfa);color:#fff;border:none;padding:11px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer}
+.error{background:rgba(248,113,113,0.1);color:#f87171;border:1px solid #f87171;padding:10px;border-radius:6px;margin-bottom:16px;font-size:13px}
+</style>
+</head>
+<body>
+<form class="card" method="post" action="/admin/login">
+<h1>Вход в админку</h1>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<label>Логин</label><input name="username" autofocus required>
+<label>Пароль</label><input name="password" type="password" required>
+<button type="submit">Войти</button>
+</form>
+</body>
+</html>

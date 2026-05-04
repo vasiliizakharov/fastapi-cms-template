@@ -1,0 +1,46 @@
+{% extends "admin/_base.html" %}{% set active="settings" %}
+{% block title %}Настройки{% endblock %}
+{% block content %}
+<div class="topbar"><h1>Настройки сайта</h1></div>
+
+<form method="post" action="/admin/settings">
+<div class="card">
+<h2 class="section">Идентификация</h2>
+<div class="field"><label>Site Title (общий)</label><input name="site_title" value="{{ settings.site_title }}"></div>
+<div class="field"><label>Site Description (default SEO)</label><textarea name="site_description" style="min-height:80px">{{ settings.site_description }}</textarea></div>
+<div class="row">
+<div class="field"><label>Logo Text</label><input name="header_logo_text" value="{{ settings.header_logo_text }}"></div>
+<div class="field"><label>Footer Copyright</label><input name="footer_copyright" value="{{ settings.footer_copyright }}"></div>
+</div>
+</div>
+
+<div class="card">
+<h2 class="section">Контакты</h2>
+<div class="row">
+<div class="field"><label>Email</label><input name="contact_email" value="{{ settings.contact_email }}"></div>
+<div class="field"><label>Telegram</label><input name="contact_telegram" value="{{ settings.contact_telegram }}"></div>
+</div>
+<div class="field"><label>GitHub username</label><input name="contact_github" value="{{ settings.contact_github }}"></div>
+</div>
+
+<div style="display:flex;gap:10px;margin-bottom:20px"><button class="btn" type="submit">💾 Сохранить настройки</button></div>
+</form>
+
+<div class="card">
+<h2 class="section">Иконка сайта (favicon)</h2>
+<form method="post" action="/admin/favicon/upload" enctype="multipart/form-data">
+<div class="row">
+<div class="field"><label>Текущая</label>
+<div style="display:flex;align-items:center;gap:12px">
+<img src="{{ settings.favicon_url or '/static/favicon.svg' }}" style="width:48px;height:48px;background:#1a2030;padding:6px;border-radius:8px;border:1px solid var(--border)" alt="favicon">
+<code style="font-size:12px;color:var(--text-muted)">{{ settings.favicon_url or '/static/favicon.svg' }}</code>
+</div>
+</div>
+<div class="field"><label>Загрузить новую (SVG/PNG/ICO)</label>
+<input type="file" name="file" accept=".svg,.ico,.png" required>
+</div>
+</div>
+<button class="btn" type="submit">📤 Загрузить иконку</button>
+</form>
+</div>
+{% endblock %}

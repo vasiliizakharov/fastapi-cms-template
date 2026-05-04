@@ -1,0 +1,33 @@
+{% extends "admin/_base.html" %}{% set active="pages" %}
+{% block title %}Страницы{% endblock %}
+{% block content %}
+<div class="topbar"><h1>Страницы</h1>
+<div class="actions"><a class="btn" href="/admin/pages/new">+ Создать</a></div>
+</div>
+<table>
+<thead><tr><th>Title</th><th>Slug</th><th>Status</th><th>Order</th><th>Updated</th><th></th></tr></thead>
+<tbody>
+{% for p in pages %}
+<tr>
+<td><a href="/admin/pages/{{ p.id }}" style="color:var(--accent);font-weight:500">{{ p.title }}</a>
+{% if p.is_homepage %}<span class="tag" style="background:rgba(96,165,250,0.15);color:var(--accent)">HOME</span>{% endif %}
+</td>
+<td><code style="font-size:12px;color:var(--text-muted)">{{ p.slug }}</code></td>
+<td>{% if p.is_published %}<span class="tag ok">PUBLISHED</span>{% else %}<span class="tag draft">DRAFT</span>{% endif %}</td>
+<td>{{ p.sort_order }}</td>
+<td class="muted">{{ p.updated_at.strftime('%Y-%m-%d %H:%M') if p.updated_at }}</td>
+<td>
+<a class="btn sm secondary" href="/admin/pages/{{ p.id }}">✎</a>
+{% if p.is_published %}<a class="btn sm secondary" href="/page/{{ p.slug }}" target="_blank">↗</a>{% endif %}
+<form method="post" action="/admin/pages/{{ p.id }}/delete" style="display:inline" onsubmit="return confirm('Удалить?')">
+<button class="btn sm danger" type="submit">×</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+{% if not pages %}
+<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted)">Пока нет страниц. <a href="/admin/pages/new" style="color:var(--accent)">Создать первую →</a></td></tr>
+{% endif %}
+</tbody>
+</table>
+{% endblock %}

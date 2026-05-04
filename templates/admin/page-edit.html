@@ -1,0 +1,59 @@
+{% extends "admin/_base.html" %}{% set active="pages" %}
+{% block title %}{% if page %}Редактировать{% else %}Создать{% endif %} страницу{% endblock %}
+{% block content %}
+<div class="topbar"><h1>{% if page %}✎ {{ page.title }}{% else %}+ Новая страница{% endif %}</h1>
+<div class="actions"><a class="btn secondary" href="/admin/pages">← Назад</a></div>
+</div>
+<form method="post" action="{% if page %}/admin/pages/{{ page.id }}{% else %}/admin/pages/new{% endif %}">
+<div class="card">
+<h2 class="section">Основное</h2>
+<div class="row">
+<div class="field"><label>Заголовок</label>
+<input name="title" value="{{ page.title if page else '' }}" required></div>
+<div class="field"><label>URL slug (без /)</label>
+<input name="slug" value="{{ page.slug if page else '' }}" required pattern="[a-z0-9_-]+"></div>
+</div>
+<div class="row">
+<div class="field"><label>Шаблон</label>
+<select name="template">
+<option value="page.html" {% if page and page.template=='page.html' %}selected{% endif %}>page.html (с шапкой и меню)</option>
+<option value="raw.html" {% if page and page.template=='raw.html' %}selected{% endif %}>raw.html (только контент, без шапки)</option>
+</select></div>
+<div class="field"><label>Сортировка (меньше = выше)</label>
+<input name="sort_order" type="number" value="{{ page.sort_order if page else 0 }}"></div>
+</div>
+<div class="row">
+<div class="field"><div class="checkbox"><input type="checkbox" name="is_published" id="pub" value="true" {% if not page or page.is_published %}checked{% endif %}><label for="pub">Опубликовано</label></div></div>
+<div class="field"><div class="checkbox"><input type="checkbox" name="is_homepage" id="hp" value="true" {% if page and page.is_homepage %}checked{% endif %}><label for="hp">Главная страница</label></div></div>
+</div>
+</div>
+
+<div class="card">
+<h2 class="section">Контент (HTML)</h2>
+<textarea name="content" style="min-height:480px">{{ page.content if page else '' }}</textarea>
+<p class="muted" style="margin-top:8px">Поддерживается полный HTML. Можно вставлять &lt;img src="/uploads/...&gt; из <a href="/admin/images" style="color:var(--accent)">галереи изображений</a>.</p>
+</div>
+
+<div class="card">
+<h2 class="section">SEO</h2>
+<div class="field"><label>SEO Title (override)</label>
+<input name="seo_title" value="{{ page.seo_title if page else '' }}" placeholder="Если пусто — используется заголовок"></div>
+<div class="field"><label>Description</label>
+<textarea name="seo_description" style="min-height:80px">{{ page.seo_description if page else '' }}</textarea></div>
+<div class="row">
+<div class="field"><label>Keywords (через запятую)</label>
+<input name="seo_keywords" value="{{ page.seo_keywords if page else '' }}"></div>
+<div class="field"><label>OG Image URL</label>
+<input name="og_image" value="{{ page.og_image if page else '' }}" placeholder="/uploads/2026/05/...png"></div>
+</div>
+<div class="field"><label>Tags</label>
+<input name="tags" value="{{ page.tags if page else '' }}" placeholder="devops, sysadmin, ai"></div>
+</div>
+
+<div style="display:flex;gap:10px">
+<button class="btn" type="submit">💾 Сохранить</button>
+<a class="btn secondary" href="/admin/pages">Отмена</a>
+{% if page and page.is_published %}<a class="btn secondary" href="/page/{{ page.slug }}" target="_blank">↗ Открыть страницу</a>{% endif %}
+</div>
+</form>
+{% endblock %}

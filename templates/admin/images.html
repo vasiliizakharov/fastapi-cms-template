@@ -1,0 +1,37 @@
+{% extends "admin/_base.html" %}{% set active="images" %}
+{% block title %}Изображения{% endblock %}
+{% block content %}
+<div class="topbar"><h1>Изображения</h1></div>
+<div class="card">
+<h2 class="section">Загрузить новое</h2>
+<form method="post" action="/admin/images/upload" enctype="multipart/form-data">
+<div class="row">
+<div class="field"><label>Файл</label><input type="file" name="file" accept="image/*" required></div>
+<div class="field" style="display:flex;align-items:flex-end"><button class="btn" type="submit">📤 Загрузить</button></div>
+</div>
+<p class="muted">Поддерживаются JPEG, PNG, SVG, WebP. Файлы сохраняются в /uploads/YYYY/MM/.</p>
+</form>
+</div>
+
+<div class="card">
+<h2 class="section">Галерея ({{ images|length }})</h2>
+{% if images %}
+<div class="image-grid">
+{% for img in images %}
+<div class="image-card">
+<img src="{{ img.path }}" alt="{{ img.original_name }}">
+<div class="info">
+<div class="muted">{{ img.original_name[:30] }}</div>
+<div class="copy" onclick="navigator.clipboard.writeText('{{ img.path }}');this.textContent='✓ Скопировано'">{{ img.path }}</div>
+<form method="post" action="/admin/images/{{ img.id }}/delete" style="margin-top:6px" onsubmit="return confirm('Удалить?')">
+<button class="btn sm danger" type="submit">Удалить</button>
+</form>
+</div>
+</div>
+{% endfor %}
+</div>
+{% else %}
+<p class="muted">Пока нет изображений.</p>
+{% endif %}
+</div>
+{% endblock %}

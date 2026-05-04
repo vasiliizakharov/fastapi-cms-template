@@ -1,0 +1,9 @@
+*.pyc
+__pycache__/
+.env
+guide.db
+*.db
+uploads/
+venv/
+.idea/
+.vscode/
